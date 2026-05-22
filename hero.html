@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Lavisha ❤️</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <style>
+    body { overflow-x: hidden; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 40%, #1a0a2e 0%, #050508 65%);
+    }
+
+    /* Animated bg zoom */
+    #hero::before {
+      content: '';
+      position: absolute; inset: -10%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(107,33,168,0.2) 0%, transparent 60%),
+                  radial-gradient(ellipse at 30% 70%, rgba(244,114,182,0.1) 0%, transparent 50%);
+      animation: bg-zoom 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bg-zoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    #stars-hero { position: absolute; inset: 0; overflow: hidden; }
+    #hearts-container { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+    /* HERO CONTENT */
+    .hero-content {
+      text-align: center;
+      z-index: 10;
+      padding: 20px;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fade-up 1s ease 0.5s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 9vw, 8rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -1px;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fade-up 1.2s ease 0.8s forwards;
+    }
+
+    .hero-title span {
+      display: block;
+      background: linear-gradient(135deg, #ffffff 0%, #f472b6 40%, #a855f7 80%, #e879f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(244,114,182,0.4));
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(226,232,240,0.65);
+      line-height: 1.8;
+      margin-bottom: 50px;
+      opacity: 0;
+      animation: fade-up 1.2s ease 1.2s forwards;
+    }
+
+    .hero-actions {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+      opacity: 0;
+      animation: fade-up 1s ease 1.6s forwards;
+    }
+
+    /* CAKE */
+    #cake {
+      font-size: clamp(4rem, 10vw, 8rem);
+      margin-bottom: 30px;
+      display: block;
+      animation: heartbeat 2s ease-in-out infinite, float-cake 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 30px rgba(244,114,182,0.6));
+      opacity: 0;
+      animation: cake-appear 1s ease 0.3s forwards, heartbeat 2s ease-in-out 1.5s infinite, float-cake 4s ease-in-out 1.5s infinite;
+    }
+
+    @keyframes cake-appear {
+      from { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+      to { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes float-cake {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+
+    /* AMBIENT GLOW ORBS */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      animation: orb-float ease-in-out infinite;
+    }
+
+    .go-1 { width: 500px; height: 500px; background: rgba(107,33,168,0.2); top: -100px; left: -150px; animation-duration: 10s; }
+    .go-2 { width: 400px; height: 400px; background: rgba(244,114,182,0.12); bottom: -100px; right: -100px; animation-duration: 8s; animation-delay: 2s; }
+    .go-3 { width: 300px; height: 300px; background: rgba(232,121,249,0.1); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-duration: 12s; animation-delay: 1s; }
+
+    @keyframes orb-float {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(30px, -20px); }
+      66% { transform: translate(-20px, 30px); }
+    }
+
+    /* SPARK PARTICLES */
+    .spark {
+      position: absolute;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: spark-float linear infinite;
+    }
+
+    @keyframes spark-float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(0); opacity: 0; }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* DIVIDER */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168,85,247,0.4), rgba(244,114,182,0.4), transparent);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <audio id="bg-audio" loop preload="auto">
+    <source src="../music/co2.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <nav>
+    <div class="logo">Lavisha ✨</div>
+    <ul>
+      <li><a href="hero.html">Home</a></li>
+      <li><a href="gallery.html">Memories</a></li>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="letter.html">Letter</a></li>
+      <li><a href="finale.html">Finale</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div id="stars-hero"></div>
+    <div id="hearts-container"></div>
+    <div class="glow-orb go-1"></div>
+    <div class="glow-orb go-2"></div>
+    <div class="glow-orb go-3"></div>
+
+    <div class="hero-content">
+      <span id="cake">🎂</span>
+      <p class="hero-eyebrow">✦ 22 May ✦ A Day The World Got Luckier ✦</p>
+      <h1 class="hero-title">
+        <span>Happiest Birthday</span>
+        <span>Lavisha ❤️</span>
+      </h1>
+      <p class="hero-sub">
+        Some people enter life quietly…<br/>
+        and somehow become unforgettable.
+      </p>
+      <div class="hero-actions">
+        <a href="gallery.html" class="btn-glow">Explore Memories →</a>
+        <a href="letter.html" class="btn-glow" style="background:linear-gradient(135deg,rgba(244,114,182,0.2),rgba(168,85,247,0.2))">Read the Letter ✉️</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- QUOTE SECTION -->
+  <section style="min-height:40vh;display:flex;align-items:center;justify-content:center;padding:80px 20px;background:linear-gradient(180deg,#050508,#0d0520);">
+    <div style="text-align:center;max-width:700px;" class="fade-in">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,4vw,2.8rem);font-weight:300;font-style:italic;line-height:1.6;color:rgba(226,232,240,0.8);">
+        "The universe took its time crafting you — and it shows."
+      </p>
+      <div style="width:60px;height:1px;background:linear-gradient(90deg,transparent,#f472b6,transparent);margin:30px auto;"></div>
+      <p style="font-size:0.8rem;letter-spacing:4px;color:rgba(244,114,182,0.6);text-transform:uppercase;">— For Lavisha, always</p>
+    </div>
+  </section>
+
+  <!-- NEXT PAGE CTA -->
+  <section style="padding:80px 20px;text-align:center;background:#050508;">
+    <div class="fade-in">
+      <p style="font-size:0.75rem;letter-spacing:5px;color:rgba(244,114,182,0.6);text-transform:uppercase;margin-bottom:30px;">Continue the journey</p>
+      <a href="gallery.html" class="btn-glow" style="font-size:1rem;padding:18px 60px;">
+        View Memory Gallery ✨
+      </a>
+    </div>
+  </section>
+
+  <!-- LUXURY MUSIC WIDGET -->
+  <div id="music-widget">
+    <div class="mw-dot"></div>
+    <div class="eq-bars">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+    <div class="mw-info">
+      <span class="mw-title">CO2 — Prateek Kuhad</span>
+      <span class="mw-artist">Playing for you ♪</span>
+    </div>
+    <div class="mw-controls">
+      <div class="mw-btn" id="mw-mute" title="Mute"></div>
+      <div class="mw-btn" id="mw-play" title="Play/Pause"></div>
+    </div>
+  </div>
+
+  <script src="../js/global.js"></script>
+  <script>
+    createStars(document.getElementById('stars-hero'), 150);
+    createHearts(document.getElementById('hearts-container'), 15);
+
+    // Sparks
+    function spawnSparks() {
+      const hero = document.getElementById('hero');
+      for (let i = 0; i < 20; i++) {
+        const s = document.createElement('div');
+        s.className = 'spark';
+        const colors = ['#f472b6','#a855f7','#fbbf24','#e879f9'];
+        s.style.cssText = `
+          left:${Math.random()*100}%;
+          bottom:${Math.random()*30}%;
+          background:${colors[Math.floor(Math.random()*colors.length)]};
+          animation-duration:${Math.random()*3+2}s;
+          animation-delay:${Math.random()*4}s;
+          width:${Math.random()*4+2}px;
+          height:${Math.random()*4+2}px;
+        `;
+        hero.appendChild(s);
+      }
+    }
+    spawnSparks();
+  </script>
+</body>
+</html>

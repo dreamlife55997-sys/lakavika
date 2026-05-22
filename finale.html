@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Lavisha 🎂</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <style>
+    body { overflow-x: hidden; }
+
+    #finale {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #050508;
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    #stars-finale { position: absolute; inset: 0; overflow: hidden; }
+
+    /* FIREWORKS CANVAS */
+    #fireworks-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* CONFETTI CANVAS */
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* LANTERNS */
+    .lantern {
+      position: absolute;
+      font-size: 2rem;
+      animation: lantern-rise linear infinite;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    @keyframes lantern-rise {
+      0% { transform: translateY(110vh) rotate(-5deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-20vh) rotate(5deg); opacity: 0; }
+    }
+
+    /* TEXT SEQUENCE */
+    #finale-text {
+      text-align: center;
+      z-index: 10;
+      position: relative;
+    }
+
+    .finale-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      letter-spacing: 3px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+      margin-bottom: 20px;
+    }
+
+    .finale-line.show { opacity: 1; transform: translateY(0); }
+
+    #fl-1 { font-size: clamp(1rem, 3vw, 1.5rem); color: rgba(226,232,240,0.6); }
+    #fl-2 { font-size: clamp(1rem, 3vw, 1.5rem); color: rgba(226,232,240,0.6); }
+    #fl-3 { font-size: clamp(1rem, 3vw, 1.5rem); color: rgba(226,232,240,0.6); }
+
+    #fl-main {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 300;
+      background: linear-gradient(135deg, #fbbf24, #f472b6, #a855f7, #e879f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(244,114,182,0.5));
+      line-height: 1.1;
+      margin: 20px 0;
+    }
+
+    /* GLOWING HEART */
+    #big-heart {
+      font-size: clamp(4rem, 12vw, 8rem);
+      display: block;
+      opacity: 0;
+      transition: opacity 1s ease;
+      animation: heartbeat 1.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 30px rgba(244,114,182,0.8)) drop-shadow(0 0 60px rgba(168,85,247,0.5));
+      margin: 20px 0;
+    }
+
+    #big-heart.show { opacity: 1; }
+
+    /* FINAL TAGLINE */
+    #fl-tagline {
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(226,232,240,0.3);
+      margin-top: 40px;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    #fl-tagline.show { opacity: 1; }
+
+    /* COUNTDOWN */
+    #countdown {
+      position: fixed;
+      top: 80px;
+      right: 30px;
+      z-index: 100;
+      text-align: center;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(244,114,182,0.2);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    #countdown p {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(244,114,182,0.6);
+      margin-bottom: 8px;
+    }
+
+    #countdown-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--pink);
+      text-shadow: 0 0 10px rgba(244,114,182,0.4);
+    }
+
+    /* SHARE BUTTON */
+    #share-section {
+      margin-top: 50px;
+      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    #share-section.show { opacity: 1; }
+
+    /* AMBIENT GLOW */
+    .finale-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(150px);
+      pointer-events: none;
+    }
+
+    .fg-1 { width: 600px; height: 600px; background: rgba(107,33,168,0.12); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pulse-glow 3s ease-in-out infinite; }
+    .fg-2 { width: 400px; height: 400px; background: rgba(244,114,182,0.08); top: 20%; right: -100px; animation: pulse-glow 4s ease-in-out 1s infinite; }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.5; transform: translate(-50%,-50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%,-50%) scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <audio id="bg-audio" loop preload="auto">
+    <source src="../music/co2.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <!-- COUNTDOWN -->
+  <div id="countdown">
+    <p>Next Birthday</p>
+    <div id="countdown-display">Loading…</div>
+  </div>
+
+  <section id="finale">
+    <div id="stars-finale"></div>
+    <div class="finale-glow fg-1"></div>
+    <div class="finale-glow fg-2"></div>
+
+    <canvas id="fireworks-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="lanterns-container"></div>
+
+    <div id="finale-text">
+      <p class="finale-line" id="fl-1">Out of all days…</p>
+      <p class="finale-line" id="fl-2">I'm grateful today exists.</p>
+      <p class="finale-line" id="fl-3">Because it gave the world you.</p>
+      <span id="big-heart">❤️</span>
+      <h1 class="finale-line" id="fl-main">HAPPY BIRTHDAY<br/>LAVISHA 🎂</h1>
+    </div>
+
+    <div id="share-section">
+      <p id="fl-tagline" class="show">Made with feelings, not templates.</p>
+      <div style="margin-top:30px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="hero.html" class="btn-glow">← Relive It All</a>
+        <a href="gallery.html" class="btn-glow" style="background:linear-gradient(135deg,rgba(244,114,182,0.2),rgba(168,85,247,0.2))">View Memories 🌸</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUXURY MUSIC WIDGET -->
+  <div id="music-widget">
+    <div class="mw-dot"></div>
+    <div class="eq-bars">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+    <div class="mw-info">
+      <span class="mw-title">CO2 — Prateek Kuhad</span>
+      <span class="mw-artist">Playing for you ♪</span>
+    </div>
+    <div class="mw-controls">
+      <div class="mw-btn" id="mw-mute" title="Mute"></div>
+      <div class="mw-btn" id="mw-play" title="Play/Pause"></div>
+    </div>
+  </div>
+
+  <script src="../js/global.js"></script>
+  <script>
+    createStars(document.getElementById('stars-finale'), 250);
+
+    // Lanterns
+    const lc = document.getElementById('lanterns-container');
+    ['🏮','🪔','✨','🌟','💫'].forEach((e, i) => {
+      const l = document.createElement('div');
+      l.className = 'lantern';
+      l.textContent = e;
+      l.style.cssText = `left:${10+i*18}%;animation-duration:${12+i*3}s;animation-delay:${i*2}s;font-size:${1.5+Math.random()}rem;`;
+      lc.appendChild(l);
+    });
+
+    // Text sequence
+    setTimeout(() => document.getElementById('fl-1').classList.add('show'), 500);
+    setTimeout(() => document.getElementById('fl-2').classList.add('show'), 2000);
+    setTimeout(() => document.getElementById('fl-3').classList.add('show'), 3500);
+    setTimeout(() => {
+      document.getElementById('big-heart').classList.add('show');
+    }, 5000);
+    setTimeout(() => {
+      document.getElementById('fl-main').classList.add('show');
+      startFireworks();
+      startConfetti();
+    }, 6500);
+    setTimeout(() => {
+      document.getElementById('share-section').classList.add('show');
+    }, 8000);
+
+    // ── FIREWORKS ──────────────────────────────────────────
+    const fwCanvas = document.getElementById('fireworks-canvas');
+    const fwCtx = fwCanvas.getContext('2d');
+    fwCanvas.width = window.innerWidth;
+    fwCanvas.height = window.innerHeight;
+
+    const fireworks = [];
+    const fwParticles = [];
+
+    function startFireworks() {
+      setInterval(launchFirework, 800);
+      animFireworks();
+    }
+
+    function launchFirework() {
+      fireworks.push({
+        x: Math.random() * fwCanvas.width,
+        y: fwCanvas.height,
+        tx: Math.random() * fwCanvas.width,
+        ty: Math.random() * fwCanvas.height * 0.6,
+        speed: 8,
+        color: ['#f472b6','#a855f7','#fbbf24','#e879f9','#818cf8'][Math.floor(Math.random()*5)]
+      });
+    }
+
+    function explode(x, y, color) {
+      for (let i = 0; i < 60; i++) {
+        const angle = (Math.PI * 2 / 60) * i;
+        const speed = Math.random() * 5 + 2;
+        fwParticles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color,
+          size: Math.random() * 3 + 1
+        });
+      }
+    }
+
+    function animFireworks() {
+      requestAnimationFrame(animFireworks);
+      fwCtx.fillStyle = 'rgba(5,5,8,0.15)';
+      fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+      fireworks.forEach((fw, i) => {
+        const dx = fw.tx - fw.x;
+        const dy = fw.ty - fw.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < fw.speed) {
+          explode(fw.x, fw.y, fw.color);
+          fireworks.splice(i, 1);
+          return;
+        }
+        fw.x += (dx / dist) * fw.speed;
+        fw.y += (dy / dist) * fw.speed;
+        fwCtx.beginPath();
+        fwCtx.arc(fw.x, fw.y, 3, 0, Math.PI*2);
+        fwCtx.fillStyle = fw.color;
+        fwCtx.fill();
+      });
+
+      fwParticles.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy;
+        p.vy += 0.1;
+        p.alpha -= 0.015;
+        if (p.alpha <= 0) { fwParticles.splice(i, 1); return; }
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+        fwCtx.fillStyle = p.color;
+        fwCtx.globalAlpha = p.alpha;
+        fwCtx.fill();
+        fwCtx.globalAlpha = 1;
+      });
+    }
+
+    // ── CONFETTI ───────────────────────────────────────────
+    const cfCanvas = document.getElementById('confetti-canvas');
+    const cfCtx = cfCanvas.getContext('2d');
+    cfCanvas.width = window.innerWidth;
+    cfCanvas.height = window.innerHeight;
+
+    const confettiPieces = [];
+
+    function startConfetti() {
+      for (let i = 0; i < 150; i++) {
+        confettiPieces.push({
+          x: Math.random() * cfCanvas.width,
+          y: -20 - Math.random() * 200,
+          w: Math.random() * 10 + 5,
+          h: Math.random() * 6 + 3,
+          color: ['#f472b6','#a855f7','#fbbf24','#e879f9','#818cf8','#34d399'][Math.floor(Math.random()*6)],
+          vx: (Math.random()-0.5) * 3,
+          vy: Math.random() * 3 + 2,
+          rot: Math.random() * 360,
+          rotV: (Math.random()-0.5) * 5
+        });
+      }
+      animConfetti();
+    }
+
+    function animConfetti() {
+      requestAnimationFrame(animConfetti);
+      cfCtx.clearRect(0, 0, cfCanvas.width, cfCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.rotV;
+        if (p.y > cfCanvas.height + 20) { p.y = -20; p.x = Math.random() * cfCanvas.width; }
+        cfCtx.save();
+        cfCtx.translate(p.x, p.y);
+        cfCtx.rotate(p.rot * Math.PI / 180);
+        cfCtx.fillStyle = p.color;
+        cfCtx.globalAlpha = 0.8;
+        cfCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        cfCtx.restore();
+      });
+    }
+
+    // ── COUNTDOWN ─────────────────────────────────────────
+    function updateCountdown() {
+      const now = new Date();
+      const next = new Date(now.getFullYear(), 4, 22); // May 22
+      if (now > next) next.setFullYear(next.getFullYear() + 1);
+      const diff = next - now;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      const el = document.getElementById('countdown-display');
+      if (d === 0 && h === 0 && m === 0) {
+        el.textContent = '🎂 TODAY!';
+        el.style.color = '#fbbf24';
+      } else {
+        el.textContent = `${d}d ${h}h ${m}m ${s}s`;
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    window.addEventListener('resize', () => {
+      fwCanvas.width = cfCanvas.width = window.innerWidth;
+      fwCanvas.height = cfCanvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>

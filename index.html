@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lavisha Kumrawat — A Birthday Surprise 🎂</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <style>
+    body { overflow: hidden; }
+
+    #intro {
+      width: 100vw; height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ANIMATED GRADIENT BG */
+    #intro-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, #1a0a2e 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, #0d0520 0%, transparent 50%),
+                  radial-gradient(ellipse at 50% 80%, #160830 0%, transparent 55%),
+                  #050508;
+      animation: bg-shift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes bg-shift {
+      0%   { filter: hue-rotate(0deg) brightness(1); }
+      50%  { filter: hue-rotate(15deg) brightness(1.05); }
+      100% { filter: hue-rotate(-10deg) brightness(0.95); }
+    }
+
+    #stars-bg { position: absolute; inset: 0; overflow: hidden; }
+
+    /* AMBIENT ORBS */
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(100px); pointer-events: none;
+      animation: orb-drift ease-in-out infinite;
+    }
+    .orb-1 { width: 500px; height: 500px; background: rgba(107,33,168,0.18); top: -150px; left: -150px; animation-duration: 14s; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(244,114,182,0.12); bottom: -100px; right: -100px; animation-duration: 10s; animation-delay: 3s; }
+    .orb-3 { width: 300px; height: 300px; background: rgba(232,121,249,0.08); top: 40%; left: 60%; animation-duration: 18s; animation-delay: 6s; }
+
+    @keyframes orb-drift {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33%  { transform: translate(40px,-30px) scale(1.05); }
+      66%  { transform: translate(-25px,35px) scale(0.95); }
+    }
+
+    /* TEXT SEQUENCE */
+    #text-sequence {
+      text-align: center;
+      z-index: 10;
+      padding: 20px;
+      max-width: 700px;
+    }
+
+    .intro-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      letter-spacing: 3px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1.4s cubic-bezier(0.23,1,0.32,1), transform 1.4s cubic-bezier(0.23,1,0.32,1);
+      margin-bottom: 18px;
+    }
+
+    .intro-line.show { opacity: 1; transform: translateY(0); }
+
+    #line1 {
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: rgba(226,232,240,0.85);
+    }
+
+    #line2 {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: rgba(226,232,240,0.55);
+      font-style: italic;
+      letter-spacing: 2px;
+    }
+
+    #line3 {
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      color: rgba(244,114,182,0.6);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    /* DIVIDER LINE */
+    #line-divider {
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244,114,182,0.5), rgba(168,85,247,0.5), transparent);
+      margin: 24px auto;
+      transition: width 1.2s cubic-bezier(0.23,1,0.32,1);
+      opacity: 0;
+    }
+
+    #line-divider.show { width: 200px; opacity: 1; }
+
+    /* ENTER BUTTON */
+    #enter-btn {
+      margin-top: 44px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    #enter-btn.show { opacity: 1; transform: translateY(0); }
+
+    #enter-btn button {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 56px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(244,114,182,0.15));
+      border: 1px solid rgba(244,114,182,0.45);
+      border-radius: 50px;
+      color: var(--silver);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    #enter-btn button::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(168,85,247,0.3), rgba(244,114,182,0.3));
+      opacity: 0;
+      transition: opacity 0.4s;
+      border-radius: 50px;
+    }
+
+    #enter-btn button:hover::after { opacity: 1; }
+    #enter-btn button:hover {
+      box-shadow: 0 0 50px rgba(244,114,182,0.4), 0 0 100px rgba(168,85,247,0.2);
+      transform: translateY(-3px);
+      border-color: rgba(244,114,182,0.8);
+    }
+
+    /* PULSE RINGS around button */
+    .pulse-ring {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50px;
+      border: 1px solid rgba(244,114,182,0.25);
+      animation: pulse-ring 2.5s ease-out infinite;
+      pointer-events: none;
+    }
+    .pulse-ring:nth-child(2) { animation-delay: 0.7s; }
+    .pulse-ring:nth-child(3) { animation-delay: 1.4s; }
+
+    /* DATE BADGE */
+    #date-badge {
+      position: absolute;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      letter-spacing: 5px;
+      color: rgba(226,232,240,0.2);
+      text-transform: uppercase;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    /* LOADING BAR */
+    #loading-bar {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #a855f7, #f472b6, #e879f9);
+      width: 0%;
+      box-shadow: 0 0 12px rgba(244,114,182,0.8);
+      transition: width 0.08s linear;
+    }
+
+    /* PAGE TRANSITION OVERLAY */
+    #page-transition {
+      position: fixed; inset: 0;
+      background: #050508;
+      z-index: 99990;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    #page-transition.active { opacity: 1; pointer-events: all; }
+  </style>
+</head>
+<body>
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div id="page-transition"></div>
+
+  <!-- GLOBAL AUDIO — lives here, persists via sessionStorage -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="music/co2.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <div id="intro">
+    <div id="intro-bg"></div>
+    <div id="stars-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div id="text-sequence">
+      <p class="intro-line" id="line1">Hey Lavisha…</p>
+      <div id="line-divider"></div>
+      <p class="intro-line" id="line2">This isn't just a website.</p>
+      <p class="intro-line" id="line3">It's a little experience made for you.</p>
+    </div>
+
+    <div id="enter-btn">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <button id="enter-trigger">
+        <span>✨</span>
+        <span>Enter The Experience</span>
+        <span>→</span>
+      </button>
+    </div>
+
+    <div id="date-badge">22 · May · Forever</div>
+    <div id="loading-bar" id="loading-bar"></div>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script>
+    createStars(document.getElementById('stars-bg'), 220);
+
+    // Loading bar animation
+    const bar = document.getElementById('loading-bar');
+    let prog = 0;
+    const iv = setInterval(() => {
+      prog += 0.4;
+      bar.style.width = prog + '%';
+      if (prog >= 100) clearInterval(iv);
+    }, 30);
+
+    // Text sequence
+    setTimeout(() => document.getElementById('line1').classList.add('show'), 600);
+    setTimeout(() => document.getElementById('line-divider').classList.add('show'), 1600);
+    setTimeout(() => document.getElementById('line2').classList.add('show'), 2000);
+    setTimeout(() => document.getElementById('line3').classList.add('show'), 3200);
+    setTimeout(() => document.getElementById('enter-btn').classList.add('show'), 4400);
+
+    // ENTER BUTTON — starts music + cinematic transition
+    document.getElementById('enter-trigger').addEventListener('click', () => {
+      const audio = document.getElementById('bg-audio');
+
+      // Start music with fade-in
+      audio.volume = 0;
+      audio.play().then(() => {
+        fadeInAudio(audio);
+        sessionStorage.setItem('audioPlaying', 'true');
+        sessionStorage.setItem('audioTime', '0');
+      }).catch(() => {});
+
+      // Cinematic page transition
+      const overlay = document.getElementById('page-transition');
+      overlay.classList.add('active');
+
+      setTimeout(() => {
+        window.location.href = 'pages/hero.html';
+      }, 900);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Letter For Lavisha</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <style>
+    body { overflow-x: hidden; }
+
+    #letter-page {
+      min-height: 100vh;
+      padding: 140px 20px 100px;
+      background: radial-gradient(ellipse at 50% 30%, #1a0a2e 0%, #050508 70%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* CANDLE GLOW */
+    .candle-glow {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 100vh;
+      background: radial-gradient(ellipse at 50% 20%, rgba(251,191,36,0.04) 0%, transparent 60%);
+      pointer-events: none;
+      animation: candle-flicker 4s ease-in-out infinite;
+    }
+
+    @keyframes candle-flicker {
+      0%, 100% { opacity: 0.6; }
+      25% { opacity: 1; }
+      50% { opacity: 0.7; }
+      75% { opacity: 0.9; }
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 60px;
+      z-index: 1;
+    }
+
+    /* LETTER PAPER */
+    .letter-paper {
+      max-width: 680px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-card {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(30px);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 4px;
+      padding: 60px 60px 80px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    /* Paper texture lines */
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 27px,
+        rgba(168,85,247,0.04) 27px,
+        rgba(168,85,247,0.04) 28px
+      );
+      pointer-events: none;
+    }
+
+    /* Left margin line */
+    .letter-card::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 80px;
+      width: 1px;
+      background: rgba(244,114,182,0.1);
+    }
+
+    .letter-date {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1rem;
+      color: rgba(244,114,182,0.6);
+      margin-bottom: 30px;
+      text-align: right;
+    }
+
+    .letter-salutation {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--pink);
+      margin-bottom: 24px;
+      text-shadow: 0 0 15px rgba(244,114,182,0.4);
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 2;
+      color: rgba(226,232,240,0.8);
+      font-weight: 300;
+      min-height: 300px;
+    }
+
+    #typed-text { display: inline; }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--pink);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .letter-closing {
+      margin-top: 40px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem;
+      color: rgba(226,232,240,0.7);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .letter-signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--pink);
+      margin-top: 10px;
+      text-shadow: 0 0 20px rgba(244,114,182,0.5);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .letter-final {
+      text-align: center;
+      margin-top: 50px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-style: italic;
+      color: rgba(244,114,182,0.8);
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      text-shadow: 0 0 20px rgba(244,114,182,0.3);
+    }
+
+    .show-text { opacity: 1 !important; }
+
+    /* FLOATING PARTICLES IN LETTER */
+    .letter-particle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 0.8rem;
+      animation: letter-float linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes letter-float {
+      0% { transform: translateY(100%) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-200px) rotate(360deg); opacity: 0; }
+    }
+
+    /* SECRET EASTER EGG */
+    #easter-egg-trigger {
+      position: fixed;
+      bottom: 100px;
+      left: 30px;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.08);
+      text-transform: uppercase;
+      cursor: none;
+      transition: color 0.3s;
+      z-index: 100;
+    }
+
+    #easter-egg-trigger:hover { color: rgba(244,114,182,0.4); }
+
+    #easter-egg-msg {
+      position: fixed;
+      bottom: 120px;
+      left: 30px;
+      background: rgba(168,85,247,0.2);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(244,114,182,0.3);
+      border-radius: 12px;
+      padding: 16px 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--pink);
+      max-width: 250px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    #easter-egg-msg.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) {
+      .letter-card { padding: 30px 25px 50px; }
+      .letter-card::after { left: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="candle-glow"></div>
+
+  <audio id="bg-audio" loop preload="auto">
+    <source src="../music/co2.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <nav>
+    <div class="logo">Lavisha ✨</div>
+    <ul>
+      <li><a href="hero.html">Home</a></li>
+      <li><a href="gallery.html">Memories</a></li>
+      <li><a href="timeline.html">Timeline</a></li>
+      <li><a href="letter.html">Letter</a></li>
+      <li><a href="finale.html">Finale</a></li>
+    </ul>
+  </nav>
+
+  <section id="letter-page">
+    <div class="page-header fade-in">
+      <p style="font-size:0.75rem;letter-spacing:6px;text-transform:uppercase;color:var(--pink);margin-bottom:16px;">✦ Written With Care ✦</p>
+      <h1 class="section-title glow-text" style="margin-bottom:16px;">A Little Message For You</h1>
+      <p class="section-subtitle">Some things are better said in writing.</p>
+    </div>
+
+    <div class="letter-paper">
+      <div class="letter-card" id="letter-card">
+        <p class="letter-date">22nd May</p>
+        <p class="letter-salutation">Dear Lavisha,</p>
+        <div class="letter-body">
+          <span id="typed-text"></span><span class="cursor-blink" id="type-cursor"></span>
+        </div>
+        <div class="letter-closing" id="letter-closing">With all the warmth in the world,</div>
+        <div class="letter-signature" id="letter-sig">Someone who genuinely cares 💜</div>
+      </div>
+
+      <p class="letter-final" id="letter-final">
+        "Thank you for existing, Lavisha."
+      </p>
+    </div>
+
+    <div style="text-align:center;margin-top:60px;" class="fade-in">
+      <a href="finale.html" class="btn-glow">The Final Surprise 🎉</a>
+    </div>
+  </section>
+
+  <!-- EASTER EGG -->
+  <div id="easter-egg-trigger">tap here</div>
+  <div id="easter-egg-msg">You matter more than you know. 💜</div>
+
+  <!-- LUXURY MUSIC WIDGET -->
+  <div id="music-widget">
+    <div class="mw-dot"></div>
+    <div class="eq-bars">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+    <div class="mw-info">
+      <span class="mw-title">CO2 — Prateek Kuhad</span>
+      <span class="mw-artist">Playing for you ♪</span>
+    </div>
+    <div class="mw-controls">
+      <div class="mw-btn" id="mw-mute" title="Mute"></div>
+      <div class="mw-btn" id="mw-play" title="Play/Pause"></div>
+    </div>
+  </div>
+
+  <script src="../js/global.js"></script>
+  <script>
+    // Floating particles in letter
+    const card = document.getElementById('letter-card');
+    ['✨','🌸','💜','🩷','⭐'].forEach((emoji, i) => {
+      const p = document.createElement('div');
+      p.className = 'letter-particle';
+      p.textContent = emoji;
+      p.style.cssText = `left:${10+i*18}%;animation-duration:${8+i*2}s;animation-delay:${i*1.5}s;`;
+      card.appendChild(p);
+    });
+
+    // Typing effect
+    const letterText = `I don't know if words are ever enough for someone like you — but I'll try.
+
+There's something rare about the way you exist in this world. The way you laugh, the way you care, the way you show up — it doesn't go unnoticed. Not by me.
+
+You've been through things that would have broken others, and yet here you are — still soft, still kind, still you. That takes a kind of strength most people don't even know they need.
+
+I hope today feels like everything you deserve. I hope you wake up and feel it — that quiet certainty that you are loved, that you matter, that the world is genuinely better because you're in it.
+
+You don't have to be perfect. You don't have to have it all figured out. You just have to be Lavisha — and that has always been more than enough.
+
+On this birthday, I want you to know: the memories we've made, the conversations we've had, the moments we've shared — I hold them carefully. They mean something.
+
+So here's to you. To your laugh. To your heart. To every version of you that's still becoming.`;
+
+    let i = 0;
+    const el = document.getElementById('typed-text');
+    const typeCursor = document.getElementById('type-cursor');
+
+    function typeNext() {
+      if (i < letterText.length) {
+        el.textContent += letterText[i];
+        i++;
+        // Scroll letter into view
+        el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        setTimeout(typeNext, letterText[i-1] === '\n' ? 400 : 28);
+      } else {
+        typeCursor.style.display = 'none';
+        document.getElementById('letter-closing').classList.add('show-text');
+        setTimeout(() => {
+          document.getElementById('letter-sig').classList.add('show-text');
+          setTimeout(() => document.getElementById('letter-final').classList.add('show-text'), 1000);
+        }, 800);
+      }
+    }
+
+    // Start typing when in view
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { typeNext(); obs.disconnect(); }
+    }, { threshold: 0.3 });
+    obs.observe(document.getElementById('letter-card'));
+
+    // Easter egg
+    const trigger = document.getElementById('easter-egg-trigger');
+    const msg = document.getElementById('easter-egg-msg');
+    trigger.addEventListener('click', () => {
+      msg.classList.toggle('show');
+      setTimeout(() => msg.classList.remove('show'), 4000);
+    });
+  </script>
+</body>
+</html>
